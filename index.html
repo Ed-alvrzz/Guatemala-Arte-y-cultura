@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciudad de Guatemala · Corazón del Valle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root{
+    --tierra: #C1272D;
+    --jade: #0F8B5F;
+    --maiz: #F2A93B;
+    --azul-maya: #1D5C9E;
+    --noche: #1B1229;
+    --papel: #FBF3E3;
+    --papel2: #F3E4C6;
+    --tinta: #241627;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--papel);
+    color:var(--tinta);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- franja textil (motivo firma) ---------- */
+  .franja{
+    height:14px;
+    width:100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--tierra) 0 24px,
+      var(--maiz) 24px 48px,
+      var(--jade) 48px 72px,
+      var(--azul-maya) 72px 96px,
+      var(--noche) 96px 120px
+    );
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--papel);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    border-bottom:3px solid var(--tinta);
+  }
+  .logo{font-family:'Fraunces',serif; font-weight:900; font-size:1.3rem; letter-spacing:.5px;}
+  .logo span{color:var(--tierra);}
+  .navlinks{display:flex; gap:28px; list-style:none; font-size:.85rem; font-weight:600; text-transform:uppercase; letter-spacing:.08em;}
+  .navlinks a{text-decoration:none; position:relative; padding-bottom:4px;}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--tierra);transition:width .25s ease;}
+  .navlinks a:hover::after{width:100%;}
+  @media (max-width:760px){.navlinks{display:none;}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    background: linear-gradient(180deg, #3a2a52 0%, #6a3f6b 35%, #c9587a 60%, #f2a93b 82%, #fbdca0 100%);
+    overflow:hidden;
+    padding:0 6vw 0;
+  }
+  .estrellas{position:absolute; inset:0; opacity:.5;}
+  .volcanes{position:absolute; bottom:0; left:0; width:100%; z-index:1;}
+  .hero-content{position:relative; z-index:3; padding-bottom:70px; max-width:900px;}
+  .eyebrow{
+    font-family:'Space Grotesk';
+    text-transform:uppercase; letter-spacing:.25em; font-size:.78rem;
+    color:var(--papel); font-weight:600; margin-bottom:18px; opacity:.9;
+  }
+  .hero h1{
+    font-size:clamp(3rem, 9vw, 7.2rem);
+    line-height:.92;
+    color:var(--papel);
+    text-shadow: 0 6px 30px rgba(0,0,0,.25);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--maiz);
+  }
+  .hero p{
+    margin-top:22px;
+    max-width:520px;
+    font-size:1.05rem;
+    color:var(--papel);
+    opacity:.92;
+    line-height:1.55;
+  }
+  .quetzal{
+    position:absolute; z-index:2;
+    right:6vw; top:14vh;
+    width:min(28vw,300px);
+    animation: flotar 6s ease-in-out infinite;
+    filter:drop-shadow(0 20px 25px rgba(0,0,0,.3));
+  }
+  @keyframes flotar{
+    0%,100%{transform:translateY(0px) rotate(0deg);}
+    50%{transform:translateY(-18px) rotate(-2deg);}
+  }
+  @media (prefers-reduced-motion: reduce){.quetzal{animation:none;}}
+
+  .scrollcue{
+    position:absolute; z-index:3; bottom:24px; left:6vw;
+    color:var(--papel); font-size:.75rem; letter-spacing:.15em; text-transform:uppercase;
+    display:flex; align-items:center; gap:10px; opacity:.85;
+  }
+  .scrollcue .linea{width:34px; height:1px; background:var(--papel);}
+
+  /* ---------- botón interactivo del hero ---------- */
+  .cta-btn{
+    margin-top:34px;
+    display:inline-flex; align-items:center; gap:12px;
+    background:var(--maiz); color:var(--noche);
+    border:none; border-radius:40px;
+    padding:16px 26px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:.8rem;
+    letter-spacing:.1em; text-transform:uppercase;
+    cursor:pointer;
+    box-shadow:0 10px 26px rgba(0,0,0,.28);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    animation: pulso 2.6s ease-in-out infinite;
+  }
+  .cta-btn:hover{
+    transform:translateY(-4px) scale(1.03);
+    background:#ffb84d;
+    box-shadow:0 16px 32px rgba(0,0,0,.35);
+  }
+  .cta-btn:active{transform:translateY(-1px) scale(.98);}
+  .cta-btn .icono{font-size:1.1rem;}
+  @keyframes pulso{
+    0%,100%{box-shadow:0 10px 26px rgba(242,169,59,.28);}
+    50%{box-shadow:0 10px 34px rgba(242,169,59,.6);}
+  }
+  @media (prefers-reduced-motion: reduce){.cta-btn{animation:none;}}
+
+  /* ---------- section shell ---------- */
+  section.bloque{
+    padding:110px 6vw;
+    position:relative;
+  }
+  .num-eyebrow{
+    font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+    display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .num-eyebrow .punto{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .titulo-seccion{
+    font-size:clamp(2.4rem, 5.5vw, 4.4rem);
+    line-height:1;
+    margin-bottom:36px;
+    max-width:820px;
+  }
+  .lead{
+    font-size:1.15rem; max-width:640px; line-height:1.6; opacity:.85; margin-bottom:50px;
+  }
+
+  /* ---------- CULTURA ---------- */
+  .cultura{background:var(--papel);}
+  .cultura .num-eyebrow{color:var(--tierra);}
+  .cultura .num-eyebrow .punto{background:var(--tierra);}
+  .cultura-grid{
+    display:grid; grid-template-columns: 1.1fr .9fr; gap:0;
+    border:3px solid var(--tinta);
+  }
+  .cultura-grid > div{padding:38px; border-right:3px solid var(--tinta);}
+  .cultura-grid > div:last-child{border-right:none;}
+  .cultura-item{border-bottom:3px solid var(--tinta); padding:30px 0;}
+  .cultura-item:first-child{padding-top:0;}
+  .cultura-item:last-child{border-bottom:none; padding-bottom:0;}
+  .cultura-col-right{display:flex; flex-direction:column;}
+  .cultura-col-right .cultura-item{padding:24px 38px;}
+  .cultura-col-right .cultura-item:first-child{padding-top:38px;}
+  .cultura-item h3{font-size:1.5rem; margin-bottom:10px; color:var(--tierra);}
+  .cultura-item p{line-height:1.55; opacity:.85; font-size:.98rem;}
+  @media (max-width:760px){
+    .cultura-grid{grid-template-columns:1fr;}
+    .cultura-grid > div{border-right:none; border-bottom:3px solid var(--tinta);}
+    .cultura-grid > div:last-child{border-bottom:none;}
+  }
+
+  /* ---------- DANZA ---------- */
+  .danza{background:var(--noche); color:var(--papel);}
+  .danza .num-eyebrow{color:var(--maiz);}
+  .danza .num-eyebrow .punto{background:var(--maiz);}
+  .danza .lead{color:var(--papel);}
+  .danza-carrusel{
+    display:flex; gap:22px; overflow-x:auto; padding-bottom:20px; scrollbar-width:thin;
+  }
+  .danza-card{
+    flex:0 0 auto; width:280px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:4px;
+    padding:26px;
+    transition: transform .3s ease, border-color .3s ease;
+  }
+  .danza-card:hover{transform:translateY(-8px); border-color:var(--maiz);}
+  .danza-card .mascara{
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem; margin-bottom:18px;
+  }
+  .danza-card h3{font-size:1.2rem; margin-bottom:10px; font-family:'Fraunces'; color:var(--maiz);}
+  .danza-card p{font-size:.9rem; line-height:1.55; opacity:.8;}
+  .toca{
+    margin-top:16px; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--maiz); opacity:.65; display:flex; align-items:center; gap:6px;
+  }
+  .toca .puntito{width:6px;height:6px;border-radius:50%;background:var(--maiz); animation:parpadeo 1.6s ease-in-out infinite;}
+  @keyframes parpadeo{0%,100%{opacity:.3;}50%{opacity:1;}}
+  .danza-dato{
+    display:none; margin-top:16px; padding-top:16px;
+    border-top:1px dashed rgba(255,255,255,.25);
+    font-size:.85rem; line-height:1.5; color:var(--papel); opacity:.85;
+  }
+  .danza-card.abierta .danza-dato{display:block;}
+  .danza-card.abierta{border-color:var(--maiz); background:rgba(242,169,59,.06);}
+  .danza-card.abierta .toca{display:none;}
+  @media (prefers-reduced-motion: reduce){.toca .puntito{animation:none;}}
+
+  /* ---------- GASTRONOMIA ---------- */
+  .gastro{background:var(--maiz);}
+  .gastro .num-eyebrow{color:var(--noche);}
+  .gastro .num-eyebrow .punto{background:var(--noche);}
+  .gastro .titulo-seccion, .gastro .lead{color:var(--noche);}
+  .gastro .lead{opacity:.75;}
+  .menu-lista{border-top:2px solid var(--noche);}
+  .plato{
+    display:grid; grid-template-columns: 90px 1fr auto;
+    gap:24px; align-items:center;
+    padding:26px 0; border-bottom:2px solid var(--noche);
+  }
+  .plato .num{font-family:'Fraunces'; font-size:1.6rem; opacity:.4;}
+  .plato h3{font-size:1.35rem; color:var(--noche); margin-bottom:6px;}
+  .plato p{font-size:.92rem; color:var(--noche); opacity:.75; max-width:520px; line-height:1.5;}
+  .plato .tag{
+    font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700;
+    background:var(--noche); color:var(--maiz); padding:6px 12px; border-radius:20px; white-space:nowrap;
+    cursor:pointer; border:none; transition:transform .2s ease, background .2s ease;
+  }
+  .tag:hover{transform:scale(1.06); background:#3a2540;}
+  .plato{cursor:pointer; transition: background .3s ease;}
+  .plato:hover{background:rgba(27,18,41,.05);}
+  .plato-dato{
+    max-height:0; overflow:hidden; opacity:0;
+    transition: max-height .35s ease, opacity .3s ease, margin .3s ease;
+    font-size:.88rem; color:var(--noche); line-height:1.5;
+    border-left:3px solid var(--noche); padding-left:16px;
+  }
+  .plato.abierto .plato-dato{max-height:200px; opacity:1; margin-top:14px;}
+  .plato.abierto .num{opacity:1; color:var(--noche);}
+  .plato.abierto{background:rgba(27,18,41,.06);}
+  @media (max-width:640px){
+    .plato{grid-template-columns:50px 1fr; }
+    .plato .tag{grid-column:2; width:fit-content;}
+  }
+
+  /* ---------- FOLKLORE ---------- */
+  .folklore{background:var(--azul-maya); color:var(--papel); position:relative; overflow:hidden;}
+  .folklore .num-eyebrow{color:var(--papel);}
+  .folklore .num-eyebrow .punto{background:var(--papel);}
+  .folklore .lead{color:var(--papel); opacity:.85;}
+  .folk-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:rgba(255,255,255,.25); border:2px solid rgba(255,255,255,.3);}
+  .folk-card{background:var(--azul-maya); min-height:230px; perspective:1200px; cursor:pointer;}
+  .folk-inner{
+    position:relative; width:100%; height:100%; min-height:230px;
+    transition: transform .6s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .folk-card.girada .folk-inner{transform:rotateY(180deg);}
+  .folk-cara{
+    position:absolute; inset:0; backface-visibility:hidden;
+    padding:34px 26px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .folk-cara.frente{background:var(--azul-maya);}
+  .folk-cara.reverso{
+    background:var(--noche); transform:rotateY(180deg);
+    justify-content:center;
+  }
+  .folk-card .simbolo{font-size:2.2rem;}
+  .folk-card h3{font-family:'Fraunces'; font-size:1.25rem; margin:14px 0 8px;}
+  .folk-card p{font-size:.88rem; line-height:1.5; opacity:.85;}
+  .folk-cara.reverso p{opacity:.9;}
+  .folk-cara.reverso span{
+    font-size:.68rem; text-transform:uppercase; letter-spacing:.15em; color:var(--maiz);
+    margin-bottom:10px; display:block; font-weight:700;
+  }
+  .voltear-cue{font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; opacity:.55;}
+  @media (max-width:760px){.folk-grid{grid-template-columns:1fr;}}
+
+  /* ---------- CLIMA ---------- */
+  .clima{background:var(--jade); color:var(--papel);}
+  .clima .num-eyebrow{color:var(--noche);}
+  .clima .num-eyebrow .punto{background:var(--noche);}
+  .clima .titulo-seccion{color:var(--noche);}
+  .clima .lead{color:var(--noche); opacity:.8;}
+  .clima-panel{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:0;
+    border:3px solid var(--noche); background:var(--papel); color:var(--noche);
+  }
+  .mes-col{padding:30px 22px; border-right:3px solid var(--noche);}
+  .mes-col:last-child{border-right:none;}
+  .mes-col .temporada{font-size:.72rem; text-transform:uppercase; letter-spacing:.15em; font-weight:700; color:var(--tierra); margin-bottom:8px;}
+  .mes-col .rango{font-family:'Fraunces'; font-size:2.4rem; margin-bottom:10px;}
+  .mes-col .rango sup{font-size:1.1rem;}
+  .mes-col p{font-size:.85rem; line-height:1.5; opacity:.8;}
+  @media (max-width:760px){
+    .clima-panel{grid-template-columns:1fr 1fr;}
+    .mes-col{border-bottom:3px solid var(--noche);}
+  }
+  @media (max-width:480px){.clima-panel{grid-template-columns:1fr;}}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--tinta); color:var(--papel2);
+    padding:60px 6vw 34px;
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:30px;
+  }
+  footer .fram{font-family:'Fraunces'; font-size:1.6rem;}
+  footer .cols{display:flex; gap:60px; flex-wrap:wrap;}
+  footer .col h4{font-size:.75rem; text-transform:uppercase; letter-spacing:.15em; margin-bottom:14px; opacity:.6;}
+  footer .col p, footer .col a{display:block; font-size:.9rem; margin-bottom:8px; text-decoration:none; opacity:.85;}
+  .credito{width:100%; margin-top:40px; font-size:.75rem; opacity:.45; border-top:1px solid rgba(255,255,255,.15); padding-top:20px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Guate<span>·</span>Corazón</div>
+  <ul class="navlinks">
+    <li><a href="#cultura">Cultura</a></li>
+    <li><a href="#danza">Danza</a></li>
+    <li><a href="#gastronomia">Gastronomía</a></li>
+    <li><a href="#folklore">Folklore</a></li>
+    <li><a href="#clima">Clima</a></li>
+  </ul>
+</nav>
+
+<div class="franja"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <svg class="quetzal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="120" rx="38" ry="55" fill="#0F8B5F"/>
+    <ellipse cx="100" cy="80" rx="26" ry="24" fill="#c1272d"/>
+    <path d="M100 150 Q 60 210 40 190 Q 80 175 90 150 Z" fill="#0F8B5F"/>
+    <path d="M108 150 Q 148 215 168 192 Q 122 178 112 150 Z" fill="#0F8B5F"/>
+    <circle cx="90" cy="75" r="4" fill="#1B1229"/>
+    <path d="M76 78 Q 60 82 55 92" stroke="#F2A93B" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <svg class="volcanes" viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 420 L0 300 L260 120 L420 260 L560 90 L760 260 L900 140 L1080 280 L1230 190 L1440 300 L1440 420 Z" fill="#241627" opacity="0.55"/>
+    <path d="M0 420 L0 340 L200 220 L380 320 L540 180 L720 330 L940 210 L1120 340 L1440 250 L1440 420 Z" fill="#1B1229"/>
+    <circle cx="560" cy="90" r="10" fill="#F2A93B" opacity="0.85"/>
+    <path d="M552 88 Q560 60 568 88" fill="none" stroke="#F2A93B" stroke-width="3" opacity="0.6"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="eyebrow">Departamento de Guatemala · 1,500 msnm</p>
+    <h1>Ciudad de<br><em>Guatemala</em></h1>
+    <p>Entre tres volcanes y un Valle de la Ermita, la capital late al ritmo de la marimba, el humo de los tamales y el color de mil huipiles. Bienvenidos al corazón cultural de Centroamérica.</p>
+
+    <button class="cta-btn" id="botonGastro">
+      <span class="icono">🌽</span> Presiona acá para saber sobre la gastronomía
+    </button>
+  </div>
+
+  <div class="scrollcue"><span class="linea"></span> Desliza para explorar</div>
+</header>
+
+<!-- CULTURA -->
+<section class="bloque cultura" id="cultura">
+  <div class="num-eyebrow"><span class="punto"></span> 01 — Identidad</div>
+  <h2 class="titulo-seccion">Una capital tejida de historias</h2>
+  <p class="lead">La Ciudad de Guatemala nació en 1776 en el Valle de la Ermita, tras el traslado desde Antigua. Hoy es un mosaico de herencia maya, huella colonial española y vida contemporánea que conviven en cada esquina.</p>
+
+  <div class="cultura-grid">
+    <div class="cultura-col-left">
+      <div class="cultura-item">
+        <h3>Centro Histórico</h3>
+        <p>La Sexta Avenida, la Catedral Metropolitana y el Palacio Nacional de la Cultura enmarcan la Plaza de la Constitución, corazón cívico donde se cruzan marimbas callejeras, mercados y manifestaciones artísticas cada fin de semana.</p>
+      </div>
+      <div class="cultura-item">
+        <h3>Museos y memoria</h3>
+        <p>El Museo Popol Vuh y el Museo Ixchel del Traje Indígena resguardan piezas mayas y textiles de más de veinte grupos étnicos, mientras el MUNAE narra la historia precolombina del país entero.</p>
+      </div>
+      <div class="cultura-item">
+        <h3>Barrios con carácter</h3>
+        <p>Zona 1 vibra con cantinas históricas y arte urbano; la Cuatro Grados Norte reúne teatro, cine y gastronomía; y los mercados de la Terminal laten con el comercio popular más auténtico de la capital.</p>
+      </div>
+    </div>
+    <div class="cultura-col-right">
+      <div class="cultura-item">
+        <h3>Idiomas vivos</h3>
+        <p>Español conviven con k'iche', kaqchikel y otras lenguas mayas traídas por comunidades migrantes internas, tejiendo una capital multilingüe.</p>
+      </div>
+      <div class="cultura-item">
+        <h3>Arte urbano</h3>
+        <p>Murales en Zona 1 y Zona 4 reinterpretan símbolos mayas —el jaguar, el quetzal, el maíz— con espray y color contemporáneo.</p>
+      </div>
+      <div class="cultura-item">
+        <h3>Mercados</h3>
+        <p>La Terminal y el Mercado Central son teatro diario de regateo, flores, textiles y aroma a especias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DANZA -->
+<section class="bloque danza" id="danza">
+  <div class="num-eyebrow"><span class="punto"></span> 02 — Movimiento</div>
+  <h2 class="titulo-seccion">Danzas que cuentan historias</h2>
+  <p class="lead">De los salones capitalinos a las plazas de barrio, cada danza guarda un relato: conquista, fe, sátira o celebración del maíz.</p>
+
+  <div class="danza-carrusel">
+    <div class="danza-card" data-danza>
+      <div class="mascara" style="background:#C1272D22;">🎭</div>
+      <h3>Baile de la Conquista</h3>
+      <p>Reinterpreta el enfrentamiento entre Pedro de Alvarado y el líder k'iche' Tecún Umán, con máscaras talladas y trajes bordados de gran peso simbólico.</p>
+      <div class="toca"><span class="puntito"></span> Toca para el dato curioso</div>
+      <div class="danza-dato">🎭 Las máscaras originales se tallaban en madera de cedro y podían pesar más de 2 kg; hoy muchas familias capitalinas las heredan de generación en generación.</div>
+    </div>
+    <div class="danza-card" data-danza>
+      <div class="mascara" style="background:#F2A93B22;">🪈</div>
+      <h3>Son Guatemalteco</h3>
+      <p>Ritmo binario y pausado nacido de la marimba; es el baile de pareja más representativo del país, presente en fiestas patronales y celebraciones familiares.</p>
+      <div class="toca"><span class="puntito"></span> Toca para el dato curioso</div>
+      <div class="danza-dato">🪈 El 20 de febrero se celebra el Día Nacional de la Marimba, instrumento declarado símbolo patrio en 1978.</div>
+    </div>
+    <div class="danza-card" data-danza>
+      <div class="mascara" style="background:#0F8B5F22;">🐂</div>
+      <h3>El Torito</h3>
+      <p>Danza satírica con armazón de toro que "embiste" al público entre cohetes y risas, herencia colonial que sigue animando ferias patronales.</p>
+      <div class="toca"><span class="puntito"></span> Toca para el dato curioso</div>
+      <div class="danza-dato">🐂 El armazón se cubre con cohetillos que se encienden al final del baile, por lo que el bailarín necesita mucha destreza y valentía.</div>
+    </div>
+    <div class="danza-card" data-danza>
+      <div class="mascara" style="background:#1D5C9E22;">🕊️</div>
+      <h3>Palo Volador</h3>
+      <p>De raíz prehispánica: danzantes descienden atados de un mástil de 15 metros, un ritual de vuelo y fertilidad que aún se realiza en ferias cercanas a la capital.</p>
+      <div class="toca"><span class="puntito"></span> Toca para el dato curioso</div>
+      <div class="danza-dato">🕊️ Cada vuelta completa alrededor del mástil representaba, para los antiguos mesoamericanos, un ciclo del calendario ritual.</div>
+    </div>
+    <div class="danza-card" data-danza>
+      <div class="mascara" style="background:#C1272D22;">👑</div>
+      <h3>Convite Navideño</h3>
+      <p>Comparsas con enormes cabezudos de papel maché recorren las calles capitalinas en diciembre, mezclando sátira política con espíritu festivo.</p>
+      <div class="toca"><span class="puntito"></span> Toca para el dato curioso</div>
+      <div class="danza-dato">👑 Los cabezudos suelen caricaturizar a personajes públicos del año, siguiendo una tradición de crítica social disfrazada de fiesta.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GASTRONOMIA -->
+<section class="bloque gastro" id="gastronomia">
+  <div class="num-eyebrow"><span class="punto"></span> 03 — Sabor</div>
+  <h2 class="titulo-seccion">El menú de la capital</h2>
+  <p class="lead">La cocina capitalina mezcla el maíz ancestral con recetas coloniales y guisos que solo se entienden probándolos.</p>
+
+  <div class="menu-lista" id="menuLista">
+    <div class="plato" data-plato>
+      <div class="num">01</div>
+      <div>
+        <h3>Kak'ik</h3>
+        <p>Caldo de pavo con recado rojo, achiote y hierbas, plato k'iche' declarado Patrimonio Cultural Inmaterial de Guatemala.</p>
+        <div class="plato-dato">👉 Se sirve tradicionalmente con un puño de arroz aparte y hierba santa (samat), y su receta original usa pavo criollo (chompipe), no de granja.</div>
+      </div>
+      <div class="tag">Sopa</div>
+    </div>
+    <div class="plato" data-plato>
+      <div class="num">02</div>
+      <div>
+        <h3>Pepián</h3>
+        <p>Guiso espesado con semillas y chiles tostados, considerado uno de los platos más antiguos y representativos del país.</p>
+        <div class="plato-dato">👉 Su base de pepitoria (semillas de ayote tostadas y molidas) data de recetas prehispánicas documentadas antes de la Conquista.</div>
+      </div>
+      <div class="tag">Guiso</div>
+    </div>
+    <div class="plato" data-plato>
+      <div class="num">03</div>
+      <div>
+        <h3>Tamales colorados</h3>
+        <p>Masa de maíz envuelta en hoja de plátano o tusa, infaltables cada fin de semana y en la mesa navideña capitalina.</p>
+        <div class="plato-dato">👉 Regalar tamales el fin de semana es una tradición capitalina tan fuerte que muchas familias tienen "el puesto de confianza" desde hace décadas.</div>
+      </div>
+      <div class="tag">Fin de semana</div>
+    </div>
+    <div class="plato" data-plato>
+      <div class="num">04</div>
+      <div>
+        <h3>Fiambre</h3>
+        <p>Ensalada monumental de más de treinta ingredientes que se prepara una sola vez al año, el 1 de noviembre, en honor a los difuntos.</p>
+        <div class="plato-dato">👉 Algunas familias capitalinas guardan recetas de fiambre con más de 50 ingredientes, transmitidas de generación en generación.</div>
+      </div>
+      <div class="tag">Día de Todos los Santos</div>
+    </div>
+    <div class="plato" data-plato>
+      <div class="num">05</div>
+      <div>
+        <h3>Chuchitos y atol de elote</h3>
+        <p>Puestos callejeros del centro histórico sirven este dúo humeante en las tardes frías capitalinas, acompañado de café de olla.</p>
+        <div class="plato-dato">👉 El chuchito es un tamal más pequeño y sin envoltura de hoja de plátano; su nombre viene del náhuatl y significa "cosa pequeña".</div>
+      </div>
+      <div class="tag">Calle</div>
+    </div>
+  </div>
+  <p style="margin-top:24px; font-size:.85rem; color:var(--noche); opacity:.6;">💡 Toca cualquier platillo para ver su dato curioso.</p>
+</section>
+
+<!-- FOLKLORE -->
+<section class="bloque folklore" id="folklore">
+  <div class="num-eyebrow"><span class="punto"></span> 04 — Tradición</div>
+  <h2 class="titulo-seccion">Símbolos y leyendas</h2>
+  <p class="lead">Figuras, mitos y objetos que la capital guarda con orgullo popular.</p>
+
+  <p class="lead" style="margin-top:-30px; font-size:.85rem; opacity:.7;">💡 Toca una tarjeta para voltearla.</p>
+  <div class="folk-grid">
+    <div class="folk-card" data-folk>
+      <div class="folk-inner">
+        <div class="folk-cara frente">
+          <div class="simbolo">🔥</div>
+          <div>
+            <h3>Quema del Diablo</h3>
+            <p>Cada 7 de diciembre, familias capitalinas queman basura y muñecos en las calles para "limpiar" el hogar antes de la Navidad.</p>
+          </div>
+          <div class="voltear-cue">Toca para voltear ↻</div>
+        </div>
+        <div class="folk-cara reverso">
+          <span>Dato curioso</span>
+          <p>La tradición marca oficialmente el inicio de la temporada navideña en la capital; minutos después se encienden las luces del árbol en la Plaza de la Constitución.</p>
+        </div>
+      </div>
+    </div>
+    <div class="folk-card" data-folk>
+      <div class="folk-inner">
+        <div class="folk-cara frente">
+          <div class="simbolo">👗</div>
+          <div>
+            <h3>Traje típico</h3>
+            <p>Huipiles y cortes con telar de cintura llegan a la capital desde todo el país, cada patrón cuenta el origen de quien lo porta.</p>
+          </div>
+          <div class="voltear-cue">Toca para voltear ↻</div>
+        </div>
+        <div class="folk-cara reverso">
+          <span>Dato curioso</span>
+          <p>Un solo huipil ceremonial puede tardar hasta seis meses en tejerse a mano en telar de cintura.</p>
+        </div>
+      </div>
+    </div>
+    <div class="folk-card" data-folk>
+      <div class="folk-inner">
+        <div class="folk-cara frente">
+          <div class="simbolo">🎶</div>
+          <div>
+            <h3>Marimba</h3>
+            <p>Instrumento nacional; orquestas de marimba animan plazas, bodas y actos oficiales con su sonido de madera de hormigo.</p>
+          </div>
+          <div class="voltear-cue">Toca para voltear ↻</div>
+        </div>
+        <div class="folk-cara reverso">
+          <span>Dato curioso</span>
+          <p>Una marimba grande puede requerir hasta cuatro ejecutantes tocando simultáneamente sobre el mismo teclado.</p>
+        </div>
+      </div>
+    </div>
+    <div class="folk-card" data-folk>
+      <div class="folk-inner">
+        <div class="folk-cara frente">
+          <div class="simbolo">👻</div>
+          <div>
+            <h3>La Llorona</h3>
+            <p>Leyenda que recorre generaciones capitalinas: el lamento de una mujer que busca a sus hijos junto a ríos y barrancos de la ciudad.</p>
+          </div>
+          <div class="voltear-cue">Toca para voltear ↻</div>
+        </div>
+        <div class="folk-cara reverso">
+          <span>Dato curioso</span>
+          <p>Existen versiones de esta leyenda en casi toda Latinoamérica, pero la capitalina suele ubicarse junto a los barrancos que rodean la ciudad.</p>
+        </div>
+      </div>
+    </div>
+    <div class="folk-card" data-folk>
+      <div class="folk-inner">
+        <div class="folk-cara frente">
+          <div class="simbolo">🪁</div>
+          <div>
+            <h3>Barriletes</h3>
+            <p>Aunque su máxima expresión es en Sumpango, familias capitalinas también elevan barriletes gigantes cada 1 de noviembre.</p>
+          </div>
+          <div class="voltear-cue">Toca para voltear ↻</div>
+        </div>
+        <div class="folk-cara reverso">
+          <span>Dato curioso</span>
+          <p>Se cree que los barriletes ayudan a comunicarse con las almas de los difuntos, guiándolas de regreso al cielo.</p>
+        </div>
+      </div>
+    </div>
+    <div class="folk-card" data-folk>
+      <div class="folk-inner">
+        <div class="folk-cara frente">
+          <div class="simbolo">🕯️</div>
+          <div>
+            <h3>Alfombras de aserrín</h3>
+            <p>En Semana Santa, vecinos capitalinos amanecen tiñendo aserrín y flores para tapizar las calles antes del paso de las procesiones.</p>
+          </div>
+          <div class="voltear-cue">Toca para voltear ↻</div>
+        </div>
+        <div class="folk-cara reverso">
+          <span>Dato curioso</span>
+          <p>Una alfombra puede tardar toda una noche en crearse y dura apenas minutos: se destruye al paso de la procesión.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIMA -->
+<section class="bloque clima" id="clima">
+  <div class="num-eyebrow"><span class="punto"></span> 05 — Clima</div>
+  <h2 class="titulo-seccion">Eterna primavera, a 1,500 metros</h2>
+  <p class="lead">Su altitud le regala a la capital un clima templado todo el año, sin extremos de frío ni calor.</p>
+
+  <div class="clima-panel">
+    <div class="mes-col">
+      <div class="temporada">Seca · Nov–Abr</div>
+      <div class="rango">14°<sup>–</sup>26°</div>
+      <p>Cielos despejados, mañanas frescas y tardes soleadas. Marzo y abril son los meses más cálidos del año.</p>
+    </div>
+    <div class="mes-col">
+      <div class="temporada">Lluviosa · May–Oct</div>
+      <div class="rango">15°<sup>–</sup>24°</div>
+      <p>Aguaceros vespertinos casi diarios, tardes eléctricas y montañas envueltas en neblina.</p>
+    </div>
+    <div class="mes-col">
+      <div class="temporada">Diciembre</div>
+      <div class="rango">10°<sup>–</sup>22°</div>
+      <p>Las noches más frías del año coinciden con posadas, quema del diablo y ferias navideñas.</p>
+    </div>
+    <div class="mes-col">
+      <div class="temporada">Todo el año</div>
+      <div class="rango">~19°</div>
+      <p>Temperatura media anual: la razón por la que Guatemala es conocida como "el país de la eterna primavera".</p>
+    </div>
+  </div>
+</section>
+
+<div class="franja"></div>
+
+<footer>
+  <div class="fram">Guate · Corazón</div>
+  <div class="cols">
+    <div class="col">
+      <h4>Explorar</h4>
+      <a href="#cultura">Cultura</a>
+      <a href="#danza">Danza</a>
+      <a href="#gastronomia">Gastronomía</a>
+      <a href="#folklore">Folklore</a>
+      <a href="#clima">Clima</a>
+    </div>
+    <div class="col">
+      <h4>Ubicación</h4>
+      <p>Valle de la Ermita</p>
+      <p>1,500 msnm · Guatemala</p>
+    </div>
+  </div>
+  <div class="credito">Página conmemorativa sobre la cultura de la Ciudad de Guatemala · Hecho con cariño chapín.</div>
+</footer>
+
+<script>
+  // Botón del hero: lleva a Gastronomía y resalta un platillo al azar
+  const botonGastro = document.getElementById('botonGastro');
+  const platos = document.querySelectorAll('[data-plato]');
+
+  botonGastro.addEventListener('click', () => {
+    document.getElementById('gastronomia').scrollIntoView({behavior:'smooth'});
+
+    platos.forEach(p => p.classList.remove('abierto'));
+    const elegido = platos[Math.floor(Math.random() * platos.length)];
+
+    setTimeout(() => {
+      elegido.classList.add('abierto');
+      elegido.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 650);
+  });
+
+  // Acordeón: cada plato se abre/cierra al tocarlo
+  platos.forEach(plato => {
+    plato.addEventListener('click', () => {
+      plato.classList.toggle('abierto');
+    });
+  });
+
+  // Tarjetas de danza: revelan su dato curioso
+  document.querySelectorAll('[data-danza]').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('abierta');
+    });
+  });
+
+  // Tarjetas de folklore: voltean en 3D
+  document.querySelectorAll('[data-folk]').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('girada');
+    });
+  });
+</script>
+
+</body>
+</html>
